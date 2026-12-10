@@ -4,26 +4,136 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elonso — Learn Something New</title>
+
+    <title>Elonso — Explore Knowledge</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- Navigation -->
     <header>
-        <div class="container">
-            <div class="logo">ELONSO.</div>
+        <div class="container navbar">
+
+            <a href="#" class="logo">ELONSO.</a>
+
+            <nav>
+                <a href="#">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#articles">Articles</a>
+                <a href="#about">About</a>
+            </nav>
+
         </div>
     </header>
 
-    <main class="hero">
-        <h1>Explore the world of <span>knowledge.</span></h1>
-        <p>Discover ideas, learn new things, and expand your mind.</p>
-        <a href="#" class="button">Explore Articles</a>
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero container">
+
+            <span class="tag">KNOWLEDGE FOR EVERYONE</span>
+
+            <h1>
+                Explore the world of
+                <span>knowledge.</span>
+            </h1>
+
+            <p>
+                Discover ideas, explore new perspectives,
+                and learn something new every day.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search articles..."
+                >
+                <button onclick="searchArticles()">Search</button>
+            </div>
+
+        </section>
+
+
+        <!-- Categories -->
+        <section class="container section" id="categories">
+
+            <div class="section-heading">
+                <h2>Explore Categories</h2>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="#articles" class="category">Science</a>
+                <a href="#articles" class="category">Technology</a>
+                <a href="#articles" class="category">Programming</a>
+                <a href="#articles" class="category">General Knowledge</a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Articles -->
+        <section class="container section" id="articles">
+
+            <div class="section-heading">
+                <h2>Latest Articles</h2>
+                <span>Explore ideas worth knowing.</span>
+            </div>
+
+            <div class="article-grid" id="articleGrid">
+
+                <article class="article-card">
+                    <div class="article-image">01</div>
+                    <div class="article-content">
+                        <span>SCIENCE</span>
+                        <h3>How does the universe work?</h3>
+                        <p>A simple introduction to the mysteries of our universe.</p>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-image">02</div>
+                    <div class="article-content">
+                        <span>TECHNOLOGY</span>
+                        <h3>The future of artificial intelligence</h3>
+                        <p>Discover how AI is transforming our world.</p>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-image">03</div>
+                    <div class="article-content">
+                        <span>PROGRAMMING</span>
+                        <h3>How websites are built</h3>
+                        <p>Understand the basics behind modern websites.</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="noResults" hidden>No articles found.</p>
+
+        </section>
+
     </main>
 
-    <footer>
-        © 2026 Elonso. All rights reserved.
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <h2>ELONSO.</h2>
+            <p>Learn something new, every day.</p>
+            <small>© 2026 Elonso. All rights reserved.</small>
+        </div>
     </footer>
 
+    <script src="script.js"></script>
+
 </body>
-</html>
+    </html>
+                        
