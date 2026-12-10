@@ -173,6 +173,7 @@ nav a:hover {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+    
 }
 
 .article-card {
@@ -181,6 +182,8 @@ nav a:hover {
     border-radius: 12px;
     overflow: hidden;
     transition: 0.2s;
+    display: block;
+    text-decoration: none;
 }
 
 .article-card:hover {
