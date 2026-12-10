@@ -1,4 +1,64 @@
 
+// ELONSO DYNAMIC CONTENT SYSTEM
+
+const articles = window.ELONSO_ARTICLES || [];
+
+
+// Render Articles
+
+function renderArticles(list) {
+
+    const articleGrid = document.getElementById("articleGrid");
+    const noResults = document.getElementById("noResults");
+
+    if (!articleGrid) return;
+
+    articleGrid.innerHTML = "";
+
+    if (list.length === 0) {
+        noResults.hidden = false;
+        return;
+    }
+
+    noResults.hidden = true;
+
+    list.forEach(article => {
+
+        const card = document.createElement("a");
+
+        card.className = "article-card";
+        card.href = `article.html?slug=${encodeURIComponent(article.slug)}`;
+
+        card.style.textDecoration = "none";
+        card.style.color = "inherit";
+
+        card.innerHTML = `
+            <div class="article-image">
+                ${article.category.toUpperCase()}
+            </div>
+
+            <div class="article-content">
+
+                <span>${article.category.toUpperCase()}</span>
+
+                <h3>${article.title}</h3>
+
+                <p>${article.description}</p>
+
+                <small>${article.readTime}</small>
+
+            </div>
+        `;
+
+        articleGrid.appendChild(card);
+
+    });
+
+}
+
+
+// Search Articles
+
 function searchArticles() {
 
     const input = document
@@ -6,32 +66,41 @@ function searchArticles() {
         .value.toLowerCase()
         .trim();
 
-    const articles = document.querySelectorAll(".article-card");
+    const filtered = articles.filter(article => {
 
-    let found = 0;
+        const content = (
+            article.title + " " +
+            article.category + " " +
+            article.description
+        ).toLowerCase();
 
-    articles.forEach(article => {
-
-        const content = article.innerText.toLowerCase();
-
-        const match = content.includes(input);
-
-        article.style.display = match ? "" : "none";
-
-        if (match) found++;
+        return content.includes(input);
 
     });
 
-    document.getElementById("noResults").hidden = found > 0;
+    renderArticles(filtered);
+
 }
 
-// Search when pressing Enter
 
-document.getElementById("searchInput")
-    .addEventListener("keydown", function(event) {
+// Enter Key Search
+
+const searchInput = document.getElementById("searchInput");
+
+if (searchInput) {
+
+    searchInput.addEventListener("keydown", function(event) {
 
         if (event.key === "Enter") {
             searchArticles();
         }
 
     });
+
+}
+
+
+// Initial Load
+
+renderArticles(articles);
+            
