@@ -1,17 +1,19 @@
 
-/* ELONSO - Main Styles */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
     background: #0b0f19;
     color: #ffffff;
-    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
 }
 
 .container {
@@ -20,26 +22,65 @@ body {
     margin: auto;
 }
 
+/* Navigation */
+
 header {
-    padding: 25px 0;
     border-bottom: 1px solid #252b3a;
+    position: sticky;
+    top: 0;
+    background: #0b0f19;
+    z-index: 10;
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
 .logo {
-    font-size: 28px;
+    font-size: 26px;
     font-weight: bold;
     letter-spacing: 3px;
     color: #c8f566;
+    text-decoration: none;
 }
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #a5adbd;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #c8f566;
+}
+
+/* Hero */
 
 .hero {
     text-align: center;
-    padding: 120px 20px;
+    padding: 110px 15px 90px;
+}
+
+.tag {
+    color: #c8f566;
+    font-size: 11px;
+    letter-spacing: 3px;
 }
 
 .hero h1 {
-    font-size: clamp(38px, 7vw, 65px);
-    margin-bottom: 20px;
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.15;
+    max-width: 800px;
+    margin: 25px auto;
 }
 
 .hero h1 span {
@@ -48,23 +89,185 @@ header {
 
 .hero p {
     color: #a5adbd;
-    font-size: 17px;
-    line-height: 1.7;
+    max-width: 550px;
+    margin: auto;
 }
 
-.button {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 14px 28px;
+/* Search */
+
+.search-box {
+    max-width: 500px;
+    margin: 35px auto 0;
+    display: flex;
+    background: #171d2b;
+    border: 1px solid #30384a;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 12px;
+}
+
+.search-box button {
     background: #c8f566;
     color: #0b0f19;
+    border: none;
+    border-radius: 7px;
+    padding: 0 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Sections */
+
+.section {
+    padding: 55px 0;
+}
+
+.section-heading {
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 26px;
+}
+
+.section-heading span {
+    color: #778096;
+    font-size: 13px;
+}
+
+/* Categories */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.category {
+    padding: 22px 10px;
+    text-align: center;
+    border: 1px solid #252b3a;
+    border-radius: 10px;
+    color: #ffffff;
     text-decoration: none;
-    border-radius: 8px;
+    background: #121827;
+}
+
+.category:hover {
+    border-color: #c8f566;
+    color: #c8f566;
+}
+
+/* Articles */
+
+.article-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.article-card {
+    background: #121827;
+    border: 1px solid #252b3a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.2s;
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+    border-color: #c8f566;
+}
+
+.article-image {
+    height: 160px;
+    display: grid;
+    place-items: center;
+    background: #202b36;
+    color: #c8f566;
+    font-size: 45px;
     font-weight: bold;
 }
 
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #778096;
+.article-content {
+    padding: 22px;
 }
+
+.article-content span {
+    color: #c8f566;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.article-content h3 {
+    margin: 10px 0;
+    font-size: 19px;
+}
+
+.article-content p {
+    color: #a5adbd;
+    font-size: 13px;
+}
+
+/* Footer */
+
+footer {
+    border-top: 1px solid #252b3a;
+    margin-top: 70px;
+    padding: 45px 0;
+    text-align: center;
+}
+
+footer h2 {
+    color: #c8f566;
+    letter-spacing: 3px;
+}
+
+footer p,
+footer small {
+    color: #778096;
+    display: block;
+    margin-top: 10px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 18px 0;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 75px 10px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .article-grid {
+        grid-template-columns: 1fr;
+    }
+    }
+    
